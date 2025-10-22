@@ -1,0 +1,38 @@
+# Virtual environment
+venv/
+ENV/
+env/
+
+# Python cache and compiled files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Local database
+*.sqlite
+*.db
+
+# Model files (large)
+model/fine_tuned_model/model.safetensors
+model/fine_tuned_model/*.bin
+model/fine_tuned_model/*.pt
+
+# Uploaded images
+frontend/static/uploads/*
+
+# Environment variables or config
+*.env
+config.json
+
+# macOS files
+.DS_Store
+
+# VS Code settings
+.vscode/
+
+# Logs
+*.log
+
+# Temporary files
+tmp/

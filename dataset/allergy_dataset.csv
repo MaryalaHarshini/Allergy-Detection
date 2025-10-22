@@ -1,0 +1,41 @@
+ingredient_text,allergen
+milk powder,milk
+skimmed milk,milk
+buttermilk,milk
+cheddar cheese,milk
+cream,milk
+peanut butter,peanut
+roasted peanuts,peanut
+soy lecithin,soy
+tofu,soy
+soy milk,soy
+egg white,egg
+egg yolk,egg
+whole eggs,egg
+cashew nuts,nut
+almonds,nut
+hazelnuts,nut
+walnuts,nut
+wheat flour,wheat
+barley malt,wheat
+rye flour,wheat
+fish sauce,fish
+salmon,fish
+tuna,fish
+shrimp paste,shellfish
+crab meat,shellfish
+lobster,shellfish
+honey,none
+sugar,none
+salt,none
+vanilla extract,none
+cocoa powder,none
+baking soda,none
+corn starch,none
+yeast,none
+oatmeal,gluten
+barley flakes,gluten
+"chocolate with nuts","milk,nut"
+pistachio paste,nut
+cashew butter,nut
+almond milk,nut

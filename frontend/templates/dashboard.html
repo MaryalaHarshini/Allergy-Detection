@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('frontend.static', filename='css/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 14px;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            color: black;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .card {
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .card-header {
+            font-size: 1rem;
+            font-weight: bold;
+            color: white;
+            padding: 10px;
+            border-radius: 10px 10px 0 0;
+        }
+
+        .bg-red { background-color: #dc3545; }
+        .bg-green { background-color: #28a745; }
+        .bg-black { background-color: #000000; }
+
+        .btn {
+            font-size: 0.9rem;
+            padding: 5px 15px;
+            border-radius: 8px;
+            margin: 2px;
+        }
+
+        input.form-control {
+            font-size: 0.9rem;
+            height: 40px;
+            border-radius: 8px;
+        }
+
+        ul.list-group li {
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+            padding: 5px;
+            border-radius: 6px;
+        }
+
+        .text-red { color: #dc3545; }
+        .text-green { color: #28a745; }
+        .text-black { color: #000000; }
+
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2><i class="fa-solid fa-user"></i> Welcome, {{ email }}</h2>
+
+    <!-- Alerts -->
+    {% if allergies_updated_msg %}
+        <div class="alert alert-success alert-dismissible fade show mt-2">
+            <i class="fa-solid fa-check-circle"></i> {{ allergies_updated_msg }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    {% endif %}
+    {% if ocr_failed_msg %}
+        <div class="alert alert-warning alert-dismissible fade show mt-2">
+            <i class="fa-solid fa-triangle-exclamation"></i> {{ ocr_failed_msg }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    {% endif %}
+
+    <div class="row mt-3">
+        <!-- User Allergies -->
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-red"><i class="fa-solid fa-bell"></i> Your Allergies</div>
+                <div class="card-body">
+                    {% if user_allergies %}
+                        <ul class="list-group">
+                            {% for allergy in user_allergies %}
+                                <li class="list-group-item text-red"><i class="fa-solid fa-circle-exclamation"></i> {{ allergy }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% else %}
+                        <p class="text-black">No allergies registered.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Update Allergies -->
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-black"><i class="fa-solid fa-pen"></i> Update Allergies</div>
+                <div class="card-body">
+                    <form method="POST">
+                        <input type="text" class="form-control mb-2" name="new_allergies" placeholder="Add allergies (comma separated)">
+                        <button type="submit" class="btn btn-success" name="action" value="add_allergies"><i class="fa-solid fa-plus"></i> Add</button>
+                        <button type="submit" class="btn btn-danger" name="action" value="remove_all"><i class="fa-solid fa-trash"></i> Remove All</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Check Product -->
+    <div class="card mt-3">
+        <div class="card-header bg-black"><i class="fa-solid fa-upload"></i> Check Product</div>
+        <div class="card-body">
+            <form method="POST" enctype="multipart/form-data">
+                <input type="file" class="form-control mb-2" name="image" accept="image/*">
+                <button type="submit" class="btn btn-primary" name="action" value="check_product"><i class="fa-solid fa-magnifying-glass"></i> Check Product</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="row mt-2">
+        <!-- Product Safety -->
+        {% if product_safe is not none %}
+        <div class="col-md-6">
+            <div class="card {% if product_safe %}bg-green text-white{% else %}bg-red text-white{% endif %} text-center">
+                <div class="card-header"><i class="fa-solid {% if product_safe %}fa-check{% else %}fa-ban{% endif %}"></i> Product Safety</div>
+                <div class="card-body">
+                    {% if product_safe %}
+                        ✅ Product is safe for you!
+                    {% else %}
+                        ❌ Product may contain allergens!
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Detected Allergens -->
+        {% if detected_allergens %}
+        <div class="col-md-6">
+            <div class="card bg-red text-white text-center">
+                <div class="card-header"><i class="fa-solid fa-exclamation-triangle"></i> Detected Allergens</div>
+                <div class="card-body">
+                    <ul class="list-group">
+                        {% for allergen in detected_allergens %}
+                            <li class="list-group-item text-white"><i class="fa-solid fa-circle-exclamation"></i> {{ allergen }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Nutrition Warnings -->
+    {% if nutrition_warnings %}
+    <div class="card mt-2 text-center">
+        <div class="card-header bg-red text-white"><i class="fa-solid fa-heart-crack"></i> Nutrition Warnings</div>
+        <div class="card-body">
+            <ul class="list-group list-group-flush">
+                {% for warning in nutrition_warnings %}
+                    <li class="list-group-item text-black">{{ warning }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<script src="{{ url_for('frontend.static', filename='js/bootstrap.bundle.min.js') }}"></script>
+</body>
+</html>

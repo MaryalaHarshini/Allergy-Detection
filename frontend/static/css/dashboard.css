@@ -1,0 +1,81 @@
+/* dashboard.css */
+
+/* Body & Container */
+body {
+    background: #f5f8fa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding: 30px;
+}
+
+/* Headers */
+h2 {
+    font-size: 2.2rem;
+    color: #333;
+    margin-bottom: 30px;
+}
+
+/* Cards */
+.card {
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    margin-bottom: 25px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* Card Headers */
+.card-header {
+    font-size: 1.5rem;
+    font-weight: bold;
+    padding: 20px;
+    border-radius: 20px 20px 0 0;
+    color: white;
+}
+
+/* Card Body */
+.card-body {
+    font-size: 1.2rem;
+    padding: 25px;
+}
+
+/* List Items */
+.list-group-item {
+    font-size: 1.2rem;
+    padding: 12px 20px;
+}
+
+/* Buttons */
+.btn {
+    font-size: 1.1rem;
+    padding: 10px 20px;
+    border-radius: 10px;
+}
+.btn:hover {
+    opacity: 0.9;
+}
+
+/* Input Fields */
+input.form-control {
+    font-size: 1.1rem;
+    height: 50px;
+}
+
+/* Gradient Headers */
+.bg-gradient-primary { background: linear-gradient(45deg, #007bff, #00d4ff); }
+.bg-gradient-success { background: linear-gradient(45deg, #28a745, #7fffd4); }
+.bg-gradient-danger { background: linear-gradient(45deg, #dc3545, #ff7f7f); }
+.bg-gradient-warning { background: linear-gradient(45deg, #ffc107, #ffdf7f); }
+.bg-gradient-info { background: linear-gradient(45deg, #17a2b8, #7fe0ff); }
+
+/* Alerts */
+.alert { font-size: 1.1rem; padding: 15px; }
+
+/* Section Titles */
+.section-title {
+    margin-bottom: 20px;
+    font-size: 1.6rem;
+    font-weight: bold;
+}
